@@ -1,40 +1,40 @@
 # nexcore-pvdsl
 
-Pharmacovigilance Domain-Specific Language (PVDSL) for the NexVigilant Core kernel. This crate provides a high-level scripting environment tailored for drug safety professionals, enabling the definition and execution of safety rules, signal detection algorithms, and causality assessments.
+Part of the [NexVigilant](https://nexvigilant.com) pharmacovigilance platform.
 
-## Intent
-To provide a safe, domain-focused abstraction over complex pharmacovigilance calculations. PVDSL source code is compiled into custom bytecode and executed on a virtual machine (VM), ensuring consistent results across molecular, clinical, and regulatory domains.
+## About NexVigilant
 
-## T1 Grounding (Lex Primitiva)
-Dominant Primitives:
-- **μ (Mapping)**: Maps PVDSL source code to bytecode and function identifiers to internal Rust implementations.
-- **σ (Sequence)**: Manages the compilation pipeline and the sequential execution of VM instructions.
-- **κ (Comparison)**: Used for evaluating logical conditions and safety thresholds within scripts.
-- **N (Quantity)**: Primary primitive for all numeric results (signal ratios, scores, dates).
+NexVigilant makes pharmacovigilance accessible. We build open computation tools for drug safety signal detection, causality assessment, and regulatory intelligence — because patient safety knowledge should be available to everyone willing to learn.
 
-## Built-in Namespaces
-| Namespace | Functionality | Key Examples |
-| :--- | :--- | :--- |
-| `signal::*` | Signal Detection | `prr`, `ror`, `ic`, `ebgm`, `chi_square`. |
-| `causality::*` | Causality Assessment | `naranjo`, `who_umc`, `rucam`. |
-| `meddra::*` | Medical Coding | `levenshtein`, `similarity`. |
-| `chem::*` | Capability Assessment | `arrhenius`, `michaelis_menten`, `hill`. |
-| `math::*` | Basic Math | `sqrt`, `pow`, `log`, `ln`, `exp`. |
+**Live tools:** [mcp.nexvigilant.com](https://mcp.nexvigilant.com) — 193 MCP tools for AI-powered pharmacovigilance, free to connect.
 
-## SOPs for Use
-### Executing a PVDSL Script
-```rust
-use nexcore_pvdsl::PvdslEngine;
+## Installation
 
-let mut engine = PvdslEngine::new();
-let prr = engine.eval_number("return signal::prr(10, 90, 100, 9800)")?;
-println!("Calculated PRR: {:.2}", prr);
+```toml
+[dependencies]
+nexcore-pvdsl = { git = "https://github.com/nexvigilant/nexcore-pvdsl" }
 ```
 
-### Adding a new Function
-1. Define the function implementation in `src/runtime.rs` or the appropriate domain module.
-2. Register the function name and signature in `src/lexer.rs` or the `builtins` table.
-3. Update the `VirtualMachine` to handle the new operation if it requires a custom opcode.
+> **Note:** This crate was developed as part of the [nexcore](https://github.com/nexvigilant) workspace. Some dependencies may reference workspace-level configuration. See individual `Cargo.toml` for details.
 
 ## License
-Proprietary. Copyright (c) 2026 NexVigilant LLC. All Rights Reserved.
+
+**Personal, non-commercial use only.** See [LICENSE](LICENSE) for full terms.
+
+Organizations of any kind must have explicit written permission for use.
+Contact [matthew@nexvigilant.com](mailto:matthew@nexvigilant.com) for licensing.
+
+## Contributing
+
+Contributions are welcome under the following terms:
+
+1. **Fork & PR.** Fork this repository, make your changes, and submit a pull request.
+2. **CLA.** By submitting a pull request, you agree that your contributions become the property of NexVigilant LLC under the same license terms.
+3. **Code quality.** All Rust code must pass `cargo clippy -- -D warnings` and `cargo fmt --check`.
+4. **Tests.** New functionality should include tests. Run `cargo test --lib` before submitting.
+
+For questions or discussion, open an issue or reach out at [matthew@nexvigilant.com](mailto:matthew@nexvigilant.com).
+
+---
+
+Built by [NexVigilant LLC](https://nexvigilant.com) — Pharmacovigilance for NexVigilants.
